@@ -1,0 +1,26 @@
+## .NET build output
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+
+## IDE
+.vs/
+.vscode/
+*.swp
+
+## SQLite database files (local dev data)
+*.db
+*.db-shm
+*.db-wal
+
+## Logs
+*.log
+
+## OS files
+.DS_Store
+Thumbs.db
+
+## Secrets / local overrides
+appsettings.Local.json
+*.secrets.json
