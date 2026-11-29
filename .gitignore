@@ -22,5 +22,6 @@
 Thumbs.db
 
 ## Secrets / local overrides
+appsettings.json
 appsettings.Local.json
 *.secrets.json
