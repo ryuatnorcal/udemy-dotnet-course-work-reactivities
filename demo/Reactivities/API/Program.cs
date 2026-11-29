@@ -15,6 +15,11 @@ var app = builder.Build();
 
 
 // Middlewares 
+app.UseCors(options => 
+            options.AllowAnyHeader()
+            .AllowAnyMethod()
+            .WithOrigins("http://localhost:3000","https://localhost:3000")
+        );
 app.MapControllers(); // routing handling 
 
 using var scope = app.Services.CreateScope(); // using keyword triggers garbage collector when it's die
