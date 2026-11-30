@@ -1,3 +1,4 @@
+using MediatR;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
@@ -7,5 +8,11 @@ namespace API.Controllers
     [ApiController]
     public class BaseApiController : ControllerBase
     {
+        private IMediator? _mediator;
+
+        // ??= : if the value on left is null assign from right 
+        protected IMediator Mediator =>
+                        _mediator ??= HttpContext.RequestServices.GetService<IMediator>()
+                        ?? throw new InvalidOperationException("IMediator services is unavailable");
     }
 }
