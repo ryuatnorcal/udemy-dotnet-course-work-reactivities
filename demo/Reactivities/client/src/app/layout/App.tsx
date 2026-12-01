@@ -1,9 +1,12 @@
 import { useState, useEffect } from "react";
-import {Typography, List, ListItem,ListItemText} from '@mui/material'
+import { Box, Container, CssBaseline} from '@mui/material'
 import axios from 'axios'
+import { NavBar } from "./NavBar";
+import { ActivityDashboard } from "../../features/activities/dashboard/ActivityDashboard";
 function App() {
   const [activities, setActivities] = useState<Activity[]>([]);
-  const title = 'Welcome to Reactivities';
+  const [selectedActivity, setSelectedActivity] = useState<Activity | undefined>(undefined);
+  const [editMode, setEditMode] = useState(false);
 
   useEffect(()=>{
     axios.get<Activity[]>('https://localhost:5001/api/activities/')
@@ -12,17 +15,54 @@ function App() {
     return () => {}
   },[]);
 
+  const handleSelectActivity = (id: string) => {
+    setSelectedActivity(activities.find(x=> x.id === id ));
+    setEditMode(false);
+  }
+
+  const handeCancelSelectActivity = () => setSelectedActivity(undefined);
+
+  const handleOpenForm = (id?: string) => {
+    if(id) handleSelectActivity(id);
+    else handeCancelSelectActivity();
+    setEditMode(true);
+  }
+  const handleFormClose = () => setEditMode(false);
+
+  const handleSubmitForm = (activity: Activity) => {
+    if(activity.id) {
+      setActivities(activities.map((x => x.id === activity.id ? activity : x )))
+    } else {
+      const newActivity = {...activity, id: activities.length.toString()}
+      setSelectedActivity(newActivity);
+      setActivities([...activities,newActivity]);
+    }
+    setEditMode(false);
+  }
+
+  const handleDelete = (id: string) => {
+    setActivities(activities.filter(x => x.id !== id));
+  }
+
   return (
-    <>
-      <Typography variant='h3' className="app">{title}</Typography>
-      <List>
-        {activities.map(activity => (
-          <ListItem key={activity.id}>
-            <ListItemText>{activity.title}</ListItemText>
-          </ListItem>
-        ))}
-      </List>
-    </>
+    <Box sx={{bgcolor: '#eeeeee'}}>
+      <CssBaseline />
+      <NavBar openForm={handleOpenForm} />
+      <Container maxWidth="xl" sx={{mt:3}}>
+        <ActivityDashboard 
+          activities={activities}
+          selectActivity={handleSelectActivity}
+          cancelActivity={handeCancelSelectActivity}  
+          selectedActivity={selectedActivity}
+          editMode={editMode}
+          openForm={handleOpenForm}
+          closeForm={handleFormClose}
+          submitForm={handleSubmitForm}
+          deleteActivity={handleDelete}
+        />
+      </Container> 
+      
+    </Box>
   )
 }
 
