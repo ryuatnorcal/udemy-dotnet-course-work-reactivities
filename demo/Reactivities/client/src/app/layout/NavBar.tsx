@@ -26,7 +26,7 @@ export const NavBar = ({openForm}:Props) => {
                         Contact
                     </Box>
                 </Box>
-                <Button size='large' variant='contained' color='warning' onClick={openForm}>Create activity</Button>
+                <Button size='large' variant='contained' color='warning' onClick={() => openForm()}>Create activity</Button>
             </Toolbar>
         </Container>
       </AppBar>

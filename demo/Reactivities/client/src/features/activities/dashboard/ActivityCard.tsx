@@ -1,11 +1,15 @@
 import { Box, Button, Card, CardContent, Chip, Typography } from "@mui/material"
+import { useActivities } from "../../../lib/hooks/userActivities"
 
 type Props = {
     activity: Activity
     selectActivity: (id: string) => void
-    deleteActivity: (id:string) => void
+    
 }
-export const ActivityCard = ({activity, selectActivity, deleteActivity}: Props) => {
+export const ActivityCard = ({activity, selectActivity}: Props) => {
+
+    const {deleteActivity} = useActivities()
+
   return (
     <Card sx={{boarderRadius: 3}}>
         <CardContent>
@@ -18,7 +22,7 @@ export const ActivityCard = ({activity, selectActivity, deleteActivity}: Props) 
             <Chip label={activity.category} variant="outlined" />
             <Box>
                 <Button size="medium" variant="contained" onClick={() => selectActivity(activity.id)}>View</Button>
-                <Button size="medium" variant="contained" color="error" onClick={() => deleteActivity(activity.id)}>Delete</Button>
+                <Button size="medium" variant="contained" color="error" disabled={deleteActivity.isPending} onClick={() => deleteActivity.mutate(activity.id)}>Delete</Button>
             </Box>
         </CardContent>
     </Card>
